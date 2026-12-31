@@ -1,9 +1,10 @@
 import streamlit as st
 import charts
 import config
-import widgets
+import kpis
 from data import load_data
-from filters import apply_filters
+import filters
+from filters import apply_filters, MAP_KEY
 
 st.set_page_config(page_title="Accor reservations", page_icon="🏨", layout="wide")
 
@@ -21,17 +22,17 @@ def get_data():
 
 
 df = get_data()
-widgets.init_state(df)
+filters.init_state(df)
 
 # --- Header + filters --------------------------------------------------------
 st.title("Accor reservations dashboard")
 st.caption(f"{len(df):,} reservations · {df['date'].min():%d %b %Y} to {df['date'].max():%d %b %Y}")
 
-filters = widgets.filter_bar(df)
+filters = filters.filter_bar(df)
 data = apply_filters(df, filters)
 previous = apply_filters(df, filters.previous_period())
 
-widgets.kpi_row(data, previous)
+kpis.kpi_row(data, previous)
 
 if data.empty:
     st.info("No reservations match these filters. Widen the period or clear some filters.")
@@ -54,8 +55,8 @@ left, right = st.columns(2)
 with left.container(border=True):
     st.subheader("Revenue by country")
     st.caption("Click a country to add it to the country filter")
-    show_chart(charts.world_map(data), key=widgets.MAP_KEY, height=380, selection_mode="points",
-               on_select=lambda: widgets.add_clicked_countries(df))
+    show_chart(charts.world_map(data), key=MAP_KEY, height=380, selection_mode="points",
+               on_select=lambda: charts.add_clicked_countries(df))
 with right.container(border=True):
     st.subheader("Top cities by revenue")
     show_chart(charts.top_cities(data), key="cities_chart", height=380)

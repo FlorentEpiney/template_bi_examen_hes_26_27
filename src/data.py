@@ -1,6 +1,6 @@
 import pandas as pd
 import config
-from countries import ISO3, display_name
+from config import ISO3, display_name
 
 
 def load_data() -> pd.DataFrame:

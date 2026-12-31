@@ -1,6 +1,7 @@
 # Readme
+:warning: don't forget to make run Anaconda !
 
-Entry point: `streamlit run app.py` (opens http://localhost:8501)
+Entry point: `streamlit run ./src/app.py` (opens http://localhost:8501)
 
 ## Upload to Streamlit
 1. Save project into a public Github <link here ...>
